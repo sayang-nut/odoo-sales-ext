@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_ext" model="ir.ui.view">
+        <field name="name">sale.order.form.ext</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//button[@name='action_confirm']" position="after">
+                <button name="action_quick_confirm"
+                        string="⚡ Xác nhận nhanh"
+                        type="object"
+                        class="btn-primary"/>
+            </xpath>
+
+            <xpath expr="//notebook/page[last()]" position="after">
+                <page string="Thông tin nội bộ" name="internal_info">
+                    <group>
+                        <group string="Ưu tiên và Giao hàng">
+                            <field name="priority_level"/>
+                            <field name="expected_delivery"/>
+                        </group>
+                        <group string="Ghi chú">
+                            <field name="internal_note"
+                                   placeholder="Nhập ghi chú nội bộ..."
+                                   nolabel="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
+     
